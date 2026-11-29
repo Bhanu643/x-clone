@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # X-Clone
 
 A responsive X-inspired social application built with React, Vite, Express, and MongoDB. It supports account creation and sign-in, a public timeline for signed-in users, profiles, follows, posts, image attachments, comments, likes, reposts, search, trending hashtags, and notifications.
@@ -161,3 +162,6 @@ The root `render.yaml` provides this service configuration and marks credentials
 `client/vercel.json` sends `/api/*` requests through the Render service named `x-clone-api` and provides the SPA fallback for React Router routes. If Render assigns a different service hostname, update the API rewrite destination in `client/vercel.json` before deploying. Set `CLIENT_URL` to the Vercel origin and, when using Google OAuth, register the Vercel-proxied callback URL shown above in Google Cloud Console. The proxy keeps browser API calls on the frontend origin, which is important for secure cookie-based sessions.
 
 For custom domains, update the Vercel rewrite destination, `CLIENT_URL`, and Google’s authorized redirect URI to match your domains. Keep `GOOGLE_CLIENT_SECRET`, `JWT_SECRET`, MongoDB credentials, and Cloudinary secrets only in server-side environment configuration.
+=======
+# x-clone
+>>>>>>> c902bce9edd27ca8ef326c123dfedb1d87c9b029

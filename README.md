@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # X-Clone
 
 A responsive X-inspired social application built with React, Vite, Express, and MongoDB. It supports account creation and sign-in, a public timeline for signed-in users, profiles, follows, posts, image attachments, comments, likes, reposts, search, trending hashtags, and notifications.
@@ -85,7 +84,7 @@ Open `http://localhost:5173`. Vite proxies `/api` to the API on `http://localhos
 | `NODE_ENV` | Server | Use `production` on Render. |
 | `GOOGLE_CLIENT_ID` | Server | Google OAuth client ID. |
 | `GOOGLE_CLIENT_SECRET` | Server | Private Google OAuth client secret. Never expose this to Vite. |
-| `GOOGLE_CALLBACK_URL` | Server | OAuth redirect URI registered with Google. Locally: `http://localhost:5000/api/auth/google/callback`; with the Vercel proxy: `https://YOUR_APP.vercel.app/api/auth/google/callback`. |
+| `GOOGLE_CALLBACK_URL` | Server | OAuth redirect URI registered with Google. Locally: `http://localhost:5000/api/auth/google/callback`; production: `https://x-clone-xi-seven.vercel.app/api/auth/google/callback`. |
 | `CLOUDINARY_CLOUD_NAME` | Server | Cloudinary cloud name for image uploads. |
 | `CLOUDINARY_API_KEY` | Server | Cloudinary API key. |
 | `CLOUDINARY_API_SECRET` | Server | Private Cloudinary API secret. |
@@ -150,7 +149,7 @@ Create a database and database user, then set the Atlas connection string in Ren
 - Start command: `npm start`
 - Health check: `/api/health`
 
-The root `render.yaml` provides this service configuration and marks credentials as values to configure in the Render dashboard. Set `NODE_ENV=production`, `MONGODB_URI`, a strong `JWT_SECRET`, `CLIENT_URL` to your deployed Vercel origin, and the optional OAuth/Cloudinary variables as needed.
+The root `render.yaml` provides this service configuration and sets `CLIENT_URL` to `https://x-clone-xi-seven.vercel.app`. Configure `MONGODB_URI`, a strong `JWT_SECRET`, and optional OAuth/Cloudinary credentials in Render. For Google sign-in, the blueprint also sets `GOOGLE_CALLBACK_URL` to `https://x-clone-xi-seven.vercel.app/api/auth/google/callback`; register that exact URL in Google Cloud Console.
 
 ### Vercel client
 
@@ -159,9 +158,6 @@ The root `render.yaml` provides this service configuration and marks credentials
 - Output directory: `dist`
 - Set `VITE_API_URL=/api`.
 
-`client/vercel.json` sends `/api/*` requests through the Render service named `x-clone-api` and provides the SPA fallback for React Router routes. If Render assigns a different service hostname, update the API rewrite destination in `client/vercel.json` before deploying. Set `CLIENT_URL` to the Vercel origin and, when using Google OAuth, register the Vercel-proxied callback URL shown above in Google Cloud Console. The proxy keeps browser API calls on the frontend origin, which is important for secure cookie-based sessions.
+`client/vercel.json` sends `/api/*` requests through `https://x-clone-wdz6.onrender.com` and provides the SPA fallback for React Router routes. The Render blueprint configures `CLIENT_URL` as `https://x-clone-xi-seven.vercel.app`. The proxy keeps browser API calls on the frontend origin, which is important for secure cookie-based sessions.
 
 For custom domains, update the Vercel rewrite destination, `CLIENT_URL`, and Google’s authorized redirect URI to match your domains. Keep `GOOGLE_CLIENT_SECRET`, `JWT_SECRET`, MongoDB credentials, and Cloudinary secrets only in server-side environment configuration.
-=======
-# x-clone
->>>>>>> c902bce9edd27ca8ef326c123dfedb1d87c9b029
